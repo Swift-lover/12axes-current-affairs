@@ -29,7 +29,7 @@ test('Tap to finish, edit an answer, reset',()=>{
  for(const rows of db){
    const best=ranking(rows,84.5)[0];
    assert.ok(el('matches').innerHTML.includes('<h3>'+best.name+'</h3>'));
-   assert.ok(rows.every(x=>Object.keys(x).sort().join()==='id,name,score'));
+   assert.ok(rows.every(x=>!('vector' in x)&&Number.isFinite(x.score)));
  }
  draw(0);pick(0);advance();
  assert.equal(el('sec').textContent,'70.9%');
@@ -60,4 +60,17 @@ test('Every valid combination is scored',()=>{
  }
  visit([]);
  assert.equal(n,409600);assert.equal(min,0.4);assert.equal(max,89.3);
+});
+
+test('Local portraits, flag assets and original report bundle',async()=>{
+ const {stat}=await import('node:fs/promises');
+ const file=path=>new URL('./dist'+path,import.meta.url);
+ const modulePath=page.match(/<script type="module" src="([^"]+)"/)[1];
+ assert.ok((await stat(file(modulePath))).size>0);
+ assert.ok(db[0].some(x=>x.historical)&&db[0].some(x=>!x.historical));
+ for(const row of db.flat()){
+   const path=row.imagePath||row.flagPath;
+   assert.ok(path && (await stat(file(path))).size>0,row.id);
+   assert.ok(row.description,row.id);
+ }
 });

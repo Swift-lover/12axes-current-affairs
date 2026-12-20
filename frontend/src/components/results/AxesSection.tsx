@@ -24,6 +24,8 @@ export function displayRank(axisId: string) {
 const BALANCED_COLOR = '#9C988C';
 
 interface AxesSectionProps {
+  title?: string;
+  formatPercent?: typeof pct;
   axes: Axis[];
   results: Map<string, AxisResult>;
   religion?: Religion | null;
@@ -44,7 +46,7 @@ function withLeftPercent(result: AxisResult, left: number): AxisResult {
   };
 }
 
-export function AxesSection({ axes, results, religion, onEditAnswers, onSimulate }: AxesSectionProps) {
+export function AxesSection({ title = t.axesSectionTitle, formatPercent, axes, results, religion, onEditAnswers, onSimulate }: AxesSectionProps) {
   const [draft, setDraft] = useState<Record<string, number> | null>(null);
   const [applying, setApplying] = useState(false);
 
@@ -84,7 +86,7 @@ export function AxesSection({ axes, results, religion, onEditAnswers, onSimulate
   return (
     <section className={draft ? 'e-panel e-simulating' : 'e-panel'} id="eixos-resultado" data-reveal onKeyDown={onKeyDown}>
       <h2 className="e-sec-title">
-        {t.axesSectionTitle}
+        {title}
       </h2>
       <ul className="e-axes-list">
         {axes.map((axis) => {
@@ -101,7 +103,7 @@ export function AxesSection({ axes, results, religion, onEditAnswers, onSimulate
               onDrag={(left) => setDraft((current) => (current ? { ...current, [axis.id]: left } : current))}
             />
           ) : (
-            <AxisRow key={axis.id} axis={axis} result={result} religion={religion} />
+            <AxisRow formatPercent={formatPercent} key={axis.id} axis={axis} result={result} religion={religion} />
           );
         })}
       </ul>
@@ -166,8 +168,10 @@ export function AxisRow({
   axis,
   result,
   religion,
+  formatPercent = pct,
   onDrag
 }: {
+  formatPercent?: typeof pct;
   axis: Axis;
   result: AxisResult;
   religion?: Religion | null;
@@ -176,7 +180,7 @@ export function AxisRow({
 }) {
   const { balanced: nearCenter, rightWins, leftWins, accent } = axisLeaning(axis, result);
   const balanced = nearCenter && !onDrag;
-  const winnerPct = pct(rightWins ? result.rightPercent : result.leftPercent);
+  const winnerPct = formatPercent(rightWins ? result.rightPercent : result.leftPercent);
   const dotAt = Math.max(0, Math.min(100, result.rightPercent));
 
   const style = { '--ac': accent, '--al': axis.leftColor, '--ar': axis.rightColor, '--rank': displayRank(axis.id) } as CSSProperties;
@@ -190,7 +194,7 @@ export function AxisRow({
       <div
         className="e-atrack"
         role="img"
-        aria-label={`${result.label}: ${result.leftPole} ${pct(result.leftPercent)}%, ${result.rightPole} ${pct(result.rightPercent)}%`}
+        aria-label={`${result.label}: ${result.leftPole} ${formatPercent(result.leftPercent)}%, ${result.rightPole} ${formatPercent(result.rightPercent)}%`}
       >
         <i className="e-afill" style={{ left: `${Math.min(dotAt, 50)}%`, width: `${Math.abs(dotAt - 50)}%` }} />
         <span className="e-amid" />

@@ -1,7 +1,7 @@
 {
-  "name": "12axes-history",
+  "name": "12axes-current-affairs",
   "compatibility_date": "2026-01-01",
-  // Beta entry point. The original frontend and backend stay untouched.
-  "build": { "command": "node religion-beta/build.mjs" },
+  // Beta entry point. Bundle the original result components and static image catalogs.
+  "build": { "command": "npm ci --prefix frontend --include=dev --ignore-scripts --no-audit --no-fund && node religion-beta/build.mjs" },
   "assets": { "directory": "./religion-beta/dist" }
 }

@@ -397,7 +397,7 @@ details>summary{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<header><div class="bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#18594f" stroke-width="2.1"><path d="M7 7H33V33H7Z M20 1.6 38.4 20 20 38.4 1.6 20Z"/><circle cx="20" cy="20" r="8.5"/></g><path fill="#ba623a" d="M20 12.5 22.2 17.8 27.5 20 22.2 22.2 20 27.5 17.8 22.2 12.5 20 17.8 17.8Z"/></svg>12Axes<b>宗教与政治</b></div>
+<div id="quizShell"><header><div class="bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#18594f" stroke-width="2.1"><path d="M7 7H33V33H7Z M20 1.6 38.4 20 20 38.4 1.6 20Z"/><circle cx="20" cy="20" r="8.5"/></g><path fill="#ba623a" d="M20 12.5 22.2 17.8 27.5 20 22.2 22.2 20 27.5 17.8 22.2 12.5 20 17.8 17.8Z"/></svg>12Axes<b>宗教与政治</b></div>
 <button id="overview"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="11" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="11" width="5.5" height="5.5" rx="1"/><rect x="11" y="11" width="5.5" height="5.5" rx="1"/></svg>题目总览</button></div></header>
 <main><div id="panel">
 <aside aria-labelledby="era"><div class="story"><div class="period"><span id="chapter"></span><span id="date"></span>
@@ -437,7 +437,8 @@ details>summary{min-height:44px}
  </details>
  <div class="bottom"><button class="primary" id="review">回看与修改</button><button id="again">重新作答</button></div>
 </section>
-</main>
+</main></div>
+<div id="report" hidden></div>
 <dialog id="historyBox" aria-labelledby="historyTitle"><div class="modalTop"><h2 id="historyTitle"></h2><button id="exitHistory" aria-label="关闭历史背景" autofocus>×</button></div><div id="historyBody"></div><div class="end"><button id="continueQuiz" class="primary">返回答题</button></div></dialog>
 <dialog id="modal" aria-labelledby="heading"><div class="modalTop"><h2 id="heading">题目总览</h2><button id="close" aria-label="关闭">×</button></div><div id="list"></div><div class="end"><span id="notice"></span><button id="action" class="primary"></button></div></dialog>
 <script>
@@ -562,6 +563,7 @@ function update(){
  $('steps').innerHTML=questions.map(([name],i)=>`<button title="${i+1}. ${name}" aria-label="第${i+1}题 ${name}，${answers[i]===null?'未答':'已答'}" ${i===index?'aria-current="step"':''} class="${i===index?'current':answers[i]===null?'':'done'}" data-to="${i}"></button>`).join('');
 }
 function draw(i){
+ $('report').hidden=true; $('quizShell').hidden=false;
  cancelAdvance();
  $('panel').hidden=false;$('more').hidden=false;$('results').hidden=true;$('panorama').replaceChildren();
  index=i;let c=Math.floor(i/3);
@@ -665,7 +667,7 @@ function levelFor(s){
  return {prefix,key:prefix+'.'+['inclinado','forte','muito_forte'][n],
    title:['略偏向','明显偏向','强烈偏向'][n]+(s>50?'世俗治理':'宗教主导')};
 }
-const {db,analysis}=/* DATA */null;
+const {db,analysis,axis}=/* DATA */null;
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fmt=x=>String(+x.toFixed(1));
 function matchBlock(t,s){
@@ -703,7 +705,9 @@ function result(){
  $('scene').replaceChildren();chapter=-1;$('panorama').innerHTML=landscape(0);
  $('matrix').innerHTML=points.map((r,i)=>`<tr><td>${i+1}. ${questions[i][0]}</td><td>${weights[i]}%</td>${Array.from({length:5},(_,k)=>`<td class="${answers[i]===k?'pick':''}">${r[k]??'—'}</td>`).join('')}<td>${(terms[i]/100).toFixed(2)}</td></tr>`).join('');
  $('sum').textContent='加权总分 '+(terms.reduce((a,b)=>a+b)/100).toFixed(2)+'，宗教轴记录为 '+fmt(s)+' 分。';
- $('how').open=false;refreshMatches();
+ $('how').open=false;
+ if(window.showReport){renderReport();return}
+ refreshMatches();
  $('results').focus({preventScroll:true});window.scrollTo(0,0);
 }
 $('review').onclick=overview;
@@ -712,6 +716,17 @@ $('export').onclick=()=>{
  const blob=new Blob([JSON.stringify({vector:{religiao:grade(answers).score}},null,2)],{type:'application/json'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='12Axes-religiao.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+function renderReport(){
+ const score=grade(answers).score;
+ window.showReport({
+   score,axis,level:levelFor(score),analysis,
+   groups:db.map(rows=>ranking(rows,score).map(item=>({...item,compatibility:item.match}))),
+   review:overview,reset:$('again').onclick,how:$('how'),download:$('export').onclick
+ });
+}
+window.reportReady=()=>{if(!$('results').hidden) renderReport()};
+window.__WIKI_LANG='zh';
 draw(0);
 </script>
+<!-- REPORT -->
 </html>
