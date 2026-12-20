@@ -1,0 +1,32 @@
+// Special beta build: serve the nine questions at /, bypassing the full quiz.
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+const local = file => new URL(file,import.meta.url);
+const read = file => readFile(local(file),'utf8');
+const data = async file => JSON.parse(await read('../backend/src/main/resources/data/'+file));
+async function profiles(type, vectorFile, key) {
+  const names = new Map((await data('i18n/zh/'+type+'.json')).map(x=>[x.id,x.name]));
+  const ids = new Set();
+  const rows = (await data(vectorFile+'.json')).map(x=>{
+    const id=x[key], score=x.vector?.religiao, name=names.get(id);
+    if(!id || ids.has(id) || !name || !Number.isFinite(score) || score<0 || score>100)
+      throw Error('Invalid or untranslated profile: '+id);
+    ids.add(id);
+    return {id,name,score};
+  });
+  if(!rows.length) throw Error('Empty catalog: '+type);
+  return rows;
+}
+const db=await Promise.all([
+  profiles('countries','countries-profiles','countryId'),
+  profiles('personalities','personality-profiles','personalityId')
+]);
+const texts=await data('i18n/zh/axis-analysis.json');
+const analysis=Object.fromEntries(Object.entries(texts).filter(([k])=>k.startsWith('religiao.')));
+const levels=['balanced',...['left','right'].flatMap(side=>['inclinado','forte','muito_forte','pros','cons'].map(tag=>side+'.'+tag))];
+for(const level of levels) if(!analysis['religiao.'+level]) throw Error('Missing translation: '+level);
+const source=await read('quiz.html');
+const html=source.replace('/* DATA */null',()=>JSON.stringify({db,analysis}).replaceAll('<','\\u003c'));
+if(html===source) throw Error('Missing template slot');
+await mkdir(local('dist'),{recursive:true});
+await writeFile(local('dist/index.html'),html);
+console.log('宗教单轴测试版 · 国家与地区 '+db[0].length+' · 人物 '+db[1].length);

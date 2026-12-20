@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffefa">
+<meta name="description" content="伊比利亚半岛的三个历史时期，九个关于宗教与政治的选择。">
+<title>宗教与政治 · 12Axes Current Affairs</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d3733;--green:#175d53;--muted:#66736e;--red:#a64b2a;--line:#deded4;--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif}
+body{margin:0;color:var(--ink);background:#f6f5ef;font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #ca8341;outline-offset:3px}
+svg{display:block;flex-shrink:0}
+header{border-bottom:1px solid var(--line);background:#fbfaf6}
+.bar,main{width:min(1120px,93%);margin:auto}
+.bar,.brand,.controls,.kicker,.meter,.steps,.row,.end{display:flex;align-items:center}
+.bar{height:76px;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:27px;font-weight:bold;letter-spacing:-.7px;gap:10px}
+.brand b{font:500 16px/1.25 "Microsoft YaHei",sans-serif;letter-spacing:1.5px;border-left:1px solid #c8cfc4;padding-left:20px;margin-left:10px}
+#overview{font-size:14px;border:1px solid #c9d1c9;padding:8px 15px;border-radius:8px}
+#overview:hover,.secondary:hover:enabled,.row:hover{background:#edf1e9}
+main{margin:clamp(22px,5vh,65px) auto 24px}
+#panel{display:grid;grid-template-columns:39% 61%;background:#fffefa;border:1px solid #dcded2;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px #292e1910,0 2px 6px #292e1905}
+aside{position:relative;overflow:hidden;background:var(--sky,#f3e7d0);isolation:isolate;display:flex;flex-direction:column}
+.scene{margin-top:auto;position:relative;min-height:352px;flex:1}
+.scene svg{position:absolute;width:100%;height:100%;bottom:0;left:0}
+.story{position:relative;padding:46px 10% 0}
+.kicker{gap:12px;font-size:14px;letter-spacing:3px;color:var(--red);font-weight:bold}
+.kicker:after{content:"";height:1px;width:50px;background:currentColor;opacity:.5}
+h1,h2,p{margin:0}
+h2,h1{font-family:var(--serif);font-weight:bold;line-height:1.4}
+.story h2{font-size:clamp(25px,2.25vw,32px);margin:14px 0}
+.story p{font-size:16px;line-height:1.95;color:#3e5047}
+article{padding:42px 8% 38px;display:flex;flex-direction:column;min-width:0}
+.meter{gap:24px;color:var(--green);font-size:14px;white-space:nowrap;font-weight:600}
+.meter em{font:normal bold 21px Georgia;color:var(--green)}
+.steps{flex:1;gap:5px}
+.steps button{height:26px;flex:1}
+.steps button:before{content:'';width:100%;height:5px;border-radius:3px;background:#e4e6df}
+.steps button:nth-child(3n+1):not(:first-child){margin-left:7px}
+.steps .done:before{background:var(--green)}
+.steps .current:before,.steps button:hover:before{background:#c7663e}
+h1{font-size:clamp(28px,2.6vw,36px);margin:25px 0 12px;letter-spacing:1px}
+#prompt{color:#394943;font-size:17px;line-height:1.8;text-wrap:pretty}
+#options{display:grid;gap:11px;margin:26px 0 30px}
+.option{position:relative;display:flex;align-items:center;gap:15px;min-height:62px;padding:12px 17px;border-radius:10px;border:1px solid #d9ddd5;background:#fff;transition:background .15s,border .15s;line-height:1.65}
+
+.option b,.letter{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:7px;background:#f1f3ed;color:#36564d;font:600 16px Georgia}
+.option:after{content:'';width:16px;height:16px;border:1.5px solid #bcc6bc;border-radius:50%;margin-left:auto;flex:none}
+.option:hover{border-color:#83a49b;background:#fafbf7}
+.option[aria-pressed=true]{background:#eaf4ee;border-color:var(--green);box-shadow:inset 0 0 0 .5px var(--green)}
+.option[aria-pressed=true] b,.letter.chosen{color:white;background:var(--green)}
+.option[aria-pressed=true]:after{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 4px #fff}
+.controls,.end{justify-content:space-between;gap:12px;border-top:1px solid #e6e7df;padding-top:23px;margin-top:auto}
+.primary,.secondary{padding:12px 20px;border-radius:9px;min-height:46px;font-size:15px;line-height:1.4}
+.primary{color:#fff;background:var(--green);min-width:134px;gap:17px}
+.primary:not(:disabled):hover{background:#10493f}
+.secondary{padding-inline:10px}
+#more{margin-top:20px;text-align:center;color:#68756f;font-size:13px;letter-spacing:.5px}
+dialog{background:#fffefa;color:var(--ink);border:none;box-shadow:0 18px 90px #152b2944;border-radius:18px;max-width:min(94vw,670px);width:100%;max-height:90dvh;padding:0}
+dialog::backdrop{background:#10252288}
+.modalTop{position:sticky;top:0;background:#fffefa;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid var(--line)}
+.modalTop h2{font-size:23px}
+#close{height:34px;width:34px;font-size:25px}
+#list{padding:0 28px 20px}
+h3{font-size:15px;color:var(--red);margin:22px 0 7px}
+.row{width:100%;gap:14px;justify-content:flex-start;border-radius:6px;padding:10px 6px;text-align:left}
+.row span:nth-child(2){flex:1}
+.row small{display:block;font-size:14px;color:#51655c;margin-top:3px}
+.row .num{font:16px Georgia;color:#7a8279}
+.end{padding:16px 26px;position:sticky;bottom:0;background:#fffefa}
+#notice{font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(min-width:861px) and (max-height:800px){.bar{height:62px}main{margin-top:20px}article{padding-block:26px}.story{padding-top:32px}h1{margin-top:15px}#options{margin:18px 0 22px;gap:8px}.option{min-height:54px;padding-block:9px}.scene{min-height:295px}.controls{padding-top:16px}#more{margin-top:12px}}
+@media(max-width:1000px){article{padding-inline:6%}.story{padding-inline:8%}}
+@media(max-width:860px){.bar,main{width:min(94%,680px)}.bar{height:62px}.brand{font-size:23px;gap:6px}.brand b{font-size:14px;margin-left:6px;padding-left:12px}.brand svg{width:31px}#overview{font-size:13px;padding:6px 10px;gap:6px}main{margin-top:14px}#panel{display:block;border-radius:14px}.story{padding:22px 33% 22px 5%;z-index:1}.story h2{font-size:23px;margin:6px 0}.story p{font-size:14px;line-height:1.75}.scene{position:absolute;right:0;bottom:0;width:36%;height:100%;min-height:0;mask-image:linear-gradient(to right,transparent,#000 22%)}.kicker{font-size:12px;gap:8px}article{padding:20px 5% 22px}h1{font-size:26px;margin:14px 0 7px}#prompt{font-size:16px;line-height:1.65}#options{margin:18px 0 21px;gap:9px}.option{font-size:15px;gap:11px;min-height:53px;padding:11px 12px}.option b{width:28px;height:28px;font-size:15px}.controls{padding-top:15px}.meter{gap:14px}#more{font-size:12px;margin:13px auto}.modalTop,.end{padding:14px 16px}#list{padding-inline:14px}}
+@media(max-width:520px){.story{padding:16px 25% 15px 5%}.story h2{font-size:21px}.story p{font-size:13px;line-height:1.6}.scene{width:40%;right:-6%;mask-image:linear-gradient(to right,transparent 5%,black 42%)}.primary{min-width:112px;padding:10px 16px}.steps{gap:3px}.steps button:nth-child(3n+1):not(:first-child){margin-left:4px}.option{gap:9px}.brand b{letter-spacing:0}.row{gap:10px}}
+#results{--paper:#fffefa;max-width:1000px;margin:0 auto 50px}
+.sheet{background:var(--paper);border:1px solid #dcded2;border-radius:17px;box-shadow:0 6px 24px #292e1908}
+.hero{display:grid;grid-template-columns:1fr 30%;overflow:hidden;background:linear-gradient(110deg,#fffaf0 15%,#f4e9d4)}
+.heroText{padding:30px 0 32px 38px;z-index:1;min-width:0}
+.hero h1{margin:8px 0 6px;font-size:clamp(28px,3vw,38px)}
+.hero p,.desc{font-size:15px;line-height:1.75;color:#43584f}
+#panorama{position:relative;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 30%)}
+#panorama svg{position:absolute;height:100%;width:100%;bottom:0;right:0}
+.poles,.matchtop,.flexline,.entry,.dbbar,.bottom,.chartnums{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.poles{font-size:15px;color:var(--green);font-weight:600;margin:21px 0 9px}
+.poles span:last-child{color:#9e4b2b}.poles b{font:700 26px/1.1 Georgia,serif}
+.track{height:13px;border-radius:20px;position:relative;background:linear-gradient(90deg,#246b5e 0 var(--at),#c76c40 var(--at) 100%);margin:0 5px}
+.track:after{content:"";position:absolute;left:50%;width:2px;height:100%;background:#fffaf0;transform:translateX(-1px)}
+.match a{white-space:nowrap}
+.chartnums{color:#677066;font-size:12px;margin:9px 0 0}
+#results h2{font-size:23px}
+.dbbar{margin:25px 0 13px;flex-wrap:wrap}
+.dbbar span,.sourceNote{font-size:13px;color:var(--muted)}
+.matches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.match{padding:23px 26px 20px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.matchtop{justify-content:flex-start;font-size:14px;color:var(--green);font-weight:600;letter-spacing:1px}
+.matchtop svg{width:21px;height:21px}
+.match h3{margin:13px 0 6px;font:700 24px/1.45 var(--serif);color:var(--ink)}
+.match h3 span{font-size:17px}
+.match .desc{margin:0 0 13px}
+.match a,#results a{color:var(--green);text-underline-offset:3px;font-size:13px}
+.flexline{padding-top:14px;border-top:1px solid var(--line);font-size:14px;margin-top:auto;flex-wrap:wrap;gap:6px;color:#51655c}
+.gap{font-weight:bold;font-size:14px;background:#e6f0e9;color:#175d53;padding:3px 11px;border-radius:6px}
+.entry{font-size:14px;padding-block:9px;border-bottom:1px dotted var(--line);gap:10px}
+.entry:last-child{border-bottom:none}
+.entry span:last-child{flex:none;color:var(--muted)}
+summary{cursor:pointer;color:var(--green);font-weight:500;user-select:none}
+.match summary{font-size:14px;padding-top:13px}
+.sourceNote{margin:11px 2px 18px;line-height:1.8}
+.rules{border-top:1px solid var(--line);font-size:14px}
+.rules summary{padding:15px 4px;font-size:15px;font-weight:bold}
+.rules p{margin:0 0 13px;line-height:1.85}
+.rules .buttons,.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.buttons button,#again{border:1px solid #c8d3c8;padding:8px 15px;border-radius:8px;background:#fffefa;font-size:14px}
+.buttons button:hover,#again:hover{background:#e8f0e9}
+.bottom{border-top:1px solid var(--line);padding-top:18px}
+.tablewrap{overflow:auto;margin:12px 0 18px}
+table{width:100%;border-spacing:0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fffefa;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:8px 10px;border-bottom:1px solid #e8e8df}
+th{background:#e7ede6;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+td.pick{background:#18594f;color:white;font-weight:bold}
+code{overflow-wrap:anywhere;background:#e7ede6;border-radius:4px;padding:2px 4px}
+#results:focus{outline:none}
+@media(max-width:860px){.heroText{padding:23px 0 23px 24px}.hero{grid-template-columns:1fr 23%}.match{padding:19px 18px}.match h3{font-size:21px}.match h3 span{font-size:15px}.matches{gap:12px}.hero p,.desc{font-size:14px}.dbbar{gap:4px}}
+@media(max-width:640px){.matches,.hero{display:block}.match{margin-bottom:11px}.heroText{padding:22px 18px}.poles{font-size:13px}.poles b{font-size:22px}.poles,.chartnums{gap:4px}.dbbar{margin:17px 0 11px}#results h2{font-size:21px}.chartnums{font-size:11px}.sourceNote{margin-top:5px}.match h3{margin-top:8px}.entry{font-size:13px}.rules{font-size:14px}.match .desc{margin-bottom:10px}th,td{font-size:12px;padding:7px 5px}th:first-child,td:first-child{max-width:86px;white-space:normal}}
+
+.matchtop small{margin-left:auto;font-size:12px;letter-spacing:0;font-weight:400;color:#64786f}
+.scroll,.tied[open]{max-height:300px;overflow:auto;overscroll-behavior:contain}
+.tied{margin-bottom:13px}.tied summary{padding-top:0}
+.who{font:14px/1.6 Georgia,"Microsoft YaHei",sans-serif;color:#66736e;margin-bottom:16px}
+.empty{padding-top:16px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:12px}
+body:has(dialog[open]){overflow:hidden}
+main{margin:clamp(18px,4vh,46px) auto max(18px,env(safe-area-inset-bottom))}
+#panel{display:block}
+aside{min-height:230px;justify-content:center;border-bottom:1px solid #c8b99a66}
+.story{width:69%;z-index:1;padding:25px 0 31px 4.5%}
+.scene{position:absolute;inset:auto 0 0 auto;height:100%;width:35%;mask-image:linear-gradient(to right,transparent,#000 26%);min-height:0;pointer-events:none}
+.scene svg{height:auto;max-height:120%;width:100%;left:auto;right:0}
+.period{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#chapter{letter-spacing:2px;color:var(--red);font-weight:bold;font-size:16px}
+#date{font:600 16px Georgia,"Songti SC",serif;color:#874328;border-left:1px solid #b39472;padding-left:14px}
+#info{font-size:14px;min-height:44px;gap:6px;color:var(--green);font-weight:600;position:relative;padding-inline:8px;border-radius:20px}
+#info svg{width:21px;height:21px}
+#info:hover{background:#ffffff73}
+.story h2{font-size:clamp(29px,3vw,37px);margin:7px 0 14px;letter-spacing:1px}
+.story p{font-size:clamp(17px,1.52vw,20px);line-height:1.75;color:#263c35;font-weight:500;max-width:34em;text-wrap:pretty}
+article{display:grid;grid-template-columns:39% 56%;gap:0 5%;padding:32px 4.5% 29px;align-items:start}
+.leftQ{display:flex;flex-direction:column;align-self:stretch}
+.meter{gap:17px}
+.steps button{height:36px}
+#question{font-size:clamp(25px,2.4vw,31px);margin:16px 0 11px;outline:none}
+#prompt{font-size:17px;line-height:1.85}
+#options{margin:3px 0;gap:10px}
+.option{width:100%;justify-content:flex-start;text-align:left;color:#1c3833;min-height:60px;font-size:16px;font-weight:400;line-height:1.5;gap:13px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.option span{flex:1}
+.option:after{width:15px;height:15px}
+.option[aria-pressed=true]:after{background-color:var(--green);box-shadow:inset 0 0 0 3px #fff}
+@media(hover:none){.option[aria-pressed=false]:hover{background:white;border-color:#d9ddd5}}
+#options.advancing .option{pointer-events:none}
+.controls{padding:10px 0 0;margin-top:24px;min-height:52px;color:var(--muted);gap:10px;font-size:14px}
+.controls .secondary{color:var(--green);min-height:44px;padding:8px 4px;gap:7px}
+#prev:disabled{opacity:.5}
+#more{margin-top:14px;letter-spacing:0;padding:0 8px}
+dialog{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+#historyBox{max-width:min(94vw,700px)}
+#historyBody{padding:21px 30px 4px;color:#314740;font-size:16px;line-height:1.8}
+#historyBody h3{font:700 21px/1.5 var(--serif);color:var(--ink);margin:23px 0 14px}
+#historyBody .note{background:#f5edda;border-radius:10px;padding:14px 18px;font-size:15px}
+#historyBody .note strong{color:#884322;display:block;margin-bottom:4px}
+#historyBody a{display:block;color:var(--green);padding:7px 0;text-underline-offset:4px}
+#historyBody dt{font-weight:bold;color:var(--green);font-size:16px}
+#historyBody dd{margin:3px 0 15px}
+#exitHistory,#close{font-size:27px;line-height:1;min-width:44px;height:44px;flex:none;border-radius:50%;background:#eef1eb}
+.modalTop{padding:12px 22px 12px 28px;gap:8px}
+.timeline{list-style:none;padding:0;margin:0 0 0 6px}
+.timeline li{position:relative;border-left:2px solid #d6dfd7;padding:0 0 19px 21px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:'';position:absolute;left:-7px;top:7px;width:9px;height:9px;border-radius:50%;background:#b5532c;border:2px solid #fffaf0;box-shadow:0 0 0 1px #b5532c}
+.timeline li div{display:flex;column-gap:12px;flex-wrap:wrap;align-items:baseline}
+.timeline time{color:var(--red);font-weight:700}
+.timeline li p{margin:4px 0 0}
+#historyBox .end{justify-content:flex-end;padding:11px 22px max(11px,env(safe-area-inset-bottom))}
+#historyBox summary,.rules summary{min-height:44px}
+#results .buttons button{min-height:44px}
+@media(min-width:861px) and (max-height:800px){
+ .bar{height:60px}main{margin-top:16px}.story{padding-block:14px 21px}aside{min-height:201px}
+ .story h2{font-size:31px;margin:2px 0 8px}.story p{font-size:18px}
+ article{padding-block:21px}.option{min-height:54px;padding-block:9px}#options{gap:8px}
+ #question{margin-top:8px}
+}
+@media(max-width:1000px) and (min-width:861px){
+ article{padding-inline:3.5%;grid-template-columns:40% 56%;gap:4%}.story{padding-left:3.5%}.option{padding-inline:13px;gap:10px}
+}
+@media(max-width:860px){
+ .bar{height:56px}#overview{min-height:42px}
+ main{margin-top:12px}
+ .story{padding:13px 0 20px 4.8%;width:70%}.story h2{font-size:26px;margin:3px 0 7px}.story p{font-size:16px;line-height:1.7}
+ aside{min-height:185px}.scene{width:32%;right:0}.scene svg{height:100%}
+ #chapter,#date{font-size:14px}#info{font-size:13px}
+ article{display:flex;flex-direction:column;align-items:stretch;padding:9px 4.8% 12px}
+ .leftQ{display:contents}.controls{order:3;margin-top:10px;padding:3px 0 0;min-height:45px}
+ #options{gap:9px;margin:16px 0 0}
+ #question{font-size:24px;margin:4px 0 7px}
+ #prompt{font-size:16px;line-height:1.65}
+ .option{min-height:54px;font-size:16px;padding:11px 13px;gap:11px}
+ #more{margin:11px 0 18px}
+ #historyBody{padding:17px 19px 3px;font-size:15px}.modalTop{padding:9px 13px 9px 19px}.modalTop h2{font-size:20px}
+ #historyBody .note{padding:12px 14px}
+}
+@media(max-width:600px){
+ .story{padding:10px 4.6% 16px;width:100%}
+ aside{min-height:0}
+ .period{gap:9px;min-height:44px}
+ #chapter{letter-spacing:1px}
+ #date{padding-left:9px}
+ #info{padding-inline:4px;gap:4px}
+ .story h2{font-size:clamp(21px,5.7vw,27px);margin:1px 0 9px;letter-spacing:0}
+ .story p{font-size:16px;line-height:1.65}
+ .scene{top:0;bottom:auto;width:23%;height:98px;right:-1%;mask-image:linear-gradient(to right,transparent 0%,black 45%)}
+ .scene:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 61%,var(--sky) 100%)}
+ .scene svg{height:100%;width:100%}
+ .option{font-size:15.5px;line-height:1.55;gap:10px;padding:10px 11px;min-height:51px}
+ .option b{width:27px;height:27px;font-size:15px}
+ .option:after{width:14px;height:14px}
+ .steps{gap:0}.steps button{padding-inline:1.5px;height:38px;min-width:0}
+ .steps button:nth-child(3n+1):not(:first-child){margin-left:3px}
+ .meter{gap:10px}
+ #question{font-size:23px;margin-top:1px}
+ .modalTop h2{font-size:19px}
+ #historyBox{width:100vw;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:90vh;max-height:90dvh}
+ #historyBox .end{padding:8px 17px max(9px,env(safe-area-inset-bottom))}#continueQuiz{width:100%}
+ #more{font-size:12px}#historyBody h3{font-size:19px}
+ .entry span:first-child,.dbbar span{overflow-wrap:anywhere;min-width:0}
+ .matchtop{flex-wrap:wrap;gap:7px}
+ #results .poles b{font-size:20px}
+}
+@media(max-width:370px){
+ .scene{display:none}.period{justify-content:space-between;gap:4px}
+ .story{padding:6px 4.2% 12px}.story p,#prompt{font-size:15px}
+ #overview{padding-inline:7px}.brand b{font-size:13px}.brand{font-size:21px}
+ article{padding-inline:4.2%}#question{font-size:21px}.option{font-size:15px;gap:8px;padding:9px}
+ .option:after{display:none}.steps button:nth-child(3n+1):not(:first-child){margin-left:1px}
+ .modalTop h2{font-size:17px}.controls{font-size:13px}#historyBody{padding-inline:15px}
+}
+@media(min-width:861px){
+ .scene{width:31%;mask-image:linear-gradient(to right,transparent,#000 22%)}
+ .scene svg{height:100%;max-height:none}
+}
+@media(max-width:410px){
+ .option:after{display:none}
+ .option{padding-inline:10px;font-size:15px;gap:8px}
+ .option span{text-wrap:pretty}
+}
+@media(max-width:345px){
+ .brand svg{width:25px}.brand b{margin-left:2px;padding-left:7px}.brand{font-size:20px;gap:5px}
+ #overview{padding-inline:6px;gap:4px}
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#f6f5ef}
+body{margin:0;min-height:100vh;min-height:100svh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+button{appearance:none;-webkit-appearance:none;touch-action:manipulation;min-width:0}
+main,article,.option span,.row span,.leftQ,.matches,.match,.controls,.meter,.steps,.heroText,.bar,.period{min-width:0}
+#prompt,.option span,.story p,.timeline p,.match,.rules,.row span,.note,dd,#origin,#reason{overflow-wrap:anywhere;word-break:normal}
+#info,#overview,#prev{min-height:44px}
+#overview:hover,#prev:hover:not([disabled]){background:#e2ebe2}
+#prev{font-size:14px;padding-inline:14px;border:1px solid #cbd9ce;border-radius:22px;flex-shrink:0}
+#prev:disabled{opacity:.52}
+#hint{font-size:14px}
+#more{font-size:13px}
+#date{white-space:nowrap}
+.meter{min-height:44px}.steps button{height:44px}
+.sheet,.story,.period,.timeline{min-width:0}
+details>summary{min-height:44px}
+#historyBody .note,#historyBody p,#historyBody dd{font-size:16px}
+#historyBox,#modal{max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#results .hero .desc,#interpretation,#results .desc{font-size:16px}
+#results .match details summary{line-height:1.55;padding-block:12px}
+#results table{font-size:14px}
+@media (max-width:860px),(max-width:1100px) and (pointer:coarse){
+ .bar,main{width:min(96%,660px)}
+ #panel{display:block}
+ aside{min-height:0}
+ .story{padding:10px 24% 18px 4.5%;width:100%}
+ .scene{position:absolute;top:auto;bottom:0;right:0;width:25%;height:100%;min-height:0}
+ .scene svg{height:100%;width:100%;max-height:100%}
+ .story h2{font-size:1.65rem;line-height:1.3}
+ .story p{font-size:1rem}
+ article{display:flex;flex-direction:column;align-items:stretch;padding:7px 4.5% 15px}
+ .leftQ{display:contents}
+ .meter{gap:12px;min-height:48px;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center}
+ #counter{font-size:14px}
+ .meter em{font-size:19px}
+ #panel .meter #prev{background:none;color:var(--green);font-size:14px;border:0;min-height:44px;padding:0 2px;letter-spacing:0;line-height:1.3;font-weight:500}
+ #panel .meter #prev:disabled{color:#5b645e;opacity:.72}
+ #question{font-size:1.55rem;letter-spacing:.01em;margin:4px 0 7px;line-height:1.35}
+ #prompt{font-size:1rem;line-height:1.6}
+ #options{margin:14px 0 0;gap:9px}
+ .option{font-size:1rem;line-height:1.5;padding:11px 12px;min-height:52px;gap:10px;border-radius:11px}
+ .option span{flex:1;display:block;text-wrap:pretty}
+ #hint{font-size:14px;color:#51665e}
+ .controls{order:3;justify-content:center;min-height:0;padding:0;margin:13px 0 0;border:none}
+ .bar{height:56px}
+ #overview{padding:5px 10px;font-size:14px;border:none}
+ #results{margin-bottom:18px}
+ .match h3{line-height:1.45}
+ .tablewrap{max-width:100%;overflow-x:auto}
+}
+@media(max-width:600px){
+ html,body,header{background:#fffefa}
+ .bar{height:52px;width:100%;padding-inline:clamp(12px,4.2vw,20px)}
+ .brand{gap:6px;font-size:22px;letter-spacing:-.3px}
+ .brand svg{width:29px;height:29px}
+ .brand b{font-size:14px;padding-left:9px;margin-left:4px}
+ #overview{padding-inline:4px 0;gap:6px;min-width:0}
+ #overview svg{width:16px}
+ main{width:100%;margin:0 auto}
+ #panel{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+ .story{width:100%;padding:5px clamp(14px,4.5vw,24px) 15px;position:relative}
+ .period{gap:9px;min-height:42px}
+ #date{font-size:14px;padding-left:9px}
+ #chapter{font-size:14px}
+ #info{font-size:14px;padding:0 3px}
+ #info svg{width:19px;height:19px}
+ .story h2{margin:0 0 7px;font-size:clamp(1.38rem,5.9vw,1.67rem);letter-spacing:.02em;line-height:1.3}
+ .story p{line-height:1.55;color:#233c34;font-size:1rem}
+ .scene{display:block;height:86px;width:23%;top:0;bottom:auto;right:0;mask-image:linear-gradient(to right,transparent,#000 38%);-webkit-mask-image:linear-gradient(to right,transparent,#000 38%)}
+ .scene:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 62%,var(--sky) 100%)}
+ article{padding:0 clamp(14px,4.5vw,24px) 10px}
+ .meter{gap:10px;min-height:46px}
+ #counter{font-size:14px}
+ #question{font-size:1.375rem;margin:0 0 6px}
+ .steps{gap:0;min-width:0}
+ .steps button{padding-inline:1.5px;flex:1;min-width:0;min-height:44px}
+ .steps button:before{height:5px}
+ .steps button:nth-child(3n+1):not(:first-child){margin-left:3px}
+ #prompt{line-height:1.58}
+ #options{margin-top:13px;gap:8px}
+ .option{gap:10px;padding:10px 12px;min-height:51px;line-height:1.5;background:#fff;border-color:#cdd8cf}
+ .option:after{display:none}
+ .option b{border-radius:8px;width:28px;height:28px;background:#edf2ed;color:#25594e;font-size:16px}
+ .controls{margin-top:12px}
+ #more{margin:0 auto;font-size:12px;line-height:1.6;padding:0 13px 14px;color:#66736e}
+ #historyBox,#modal{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0}
+ #historyBody{padding-inline:18px}
+ .modalTop h2{font-size:1.17rem;line-height:1.35}
+ #historyBox .end,#modal .end{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+ .row{padding-block:12px}
+ #results{padding:0 14px 16px;margin:0}
+ .hero{margin:0 -14px 0;border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}
+ .heroText{padding:20px 17px}
+ .hero h1{font-size:1.625rem}
+ #results .poles{font-size:14px;flex-wrap:wrap}
+ .matchtop,.flexline,.entry{font-size:14px}
+ .entry{align-items:flex-start}
+ .buttons{gap:8px}
+ #results .buttons button{padding-inline:12px}
+ #results .rules p{font-size:1rem}
+ #results .tablewrap table td,#results .tablewrap table th{font-size:13px}
+ .chartnums,.matchtop small{font-size:12px}
+ #results .bottom{gap:8px}
+ #historyBody a{font-size:14px}
+ #origin,.dbbar span{font-size:14px}
+}
+@media(max-width:365px){
+ .scene{display:none}
+ .bar{padding-inline:12px}
+ .brand{gap:4px;font-size:20px}
+ .brand svg{width:24px}.brand b{margin-left:3px;padding-left:7px}
+ #overview{font-size:14px;gap:4px}
+ .story{padding:3px 13px 12px}
+ #chapter{letter-spacing:0}
+ .period{justify-content:flex-start;gap:6px}
+ #date{padding-left:6px}
+ #info{margin-left:auto}
+ .option{padding:9px;gap:8px}
+ .option b{width:26px;height:26px}
+ .meter{gap:6px}.meter em{font-size:17px}
+ .steps button:nth-child(3n+1):not(:first-child){margin-left:1px}
+ article{padding-inline:13px}
+ #question{font-size:1.3rem}
+ #results h2{font-size:1.25rem}
+ #results .match{padding:15px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .bar{height:46px}
+ main{margin-top:0}
+ .story{padding-block:0 9px}
+ .story h2{font-size:1.3rem;margin:0 0 5px}
+ .story p{line-height:1.45}
+ #historyBox,#modal{max-height:98vh;max-height:98dvh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#18594f" stroke-width="2.1"><path d="M7 7H33V33H7Z M20 1.6 38.4 20 20 38.4 1.6 20Z"/><circle cx="20" cy="20" r="8.5"/></g><path fill="#ba623a" d="M20 12.5 22.2 17.8 27.5 20 22.2 22.2 20 27.5 17.8 22.2 12.5 20 17.8 17.8Z"/></svg>12Axes<b>宗教与政治</b></div>
+<button id="overview"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="11" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="11" width="5.5" height="5.5" rx="1"/><rect x="11" y="11" width="5.5" height="5.5" rx="1"/></svg>题目总览</button></div></header>
+<main><div id="panel">
+<aside aria-labelledby="era"><div class="story"><div class="period"><span id="chapter"></span><span id="date"></span>
+<button id="info" aria-haspopup="dialog" aria-controls="historyBox" aria-label="查看历史背景"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2.1"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>历史背景</button></div><h2 id="era"></h2><p id="context"></p></div><div class="scene" id="scene" aria-hidden="true"></div></aside>
+<article><div class="leftQ">
+<div class="meter"><span id="counter"></span><nav class="steps" id="steps" aria-label="切换题目"></nav></div>
+<div aria-live="polite"><h1 id="question" tabindex="-1"></h1><p id="prompt"></p></div>
+
+<div class="controls"><button id="prev" class="secondary">上一题</button><span id="hint">点选答案，自动进入下一题</span></div></div>
+<div id="options" role="group" aria-labelledby="question" aria-describedby="prompt"></div>
+</article></div>
+<div id="more">宗教单轴测试版 · 答案仅在本机计算。</div>
+<section id="results" tabindex="-1" hidden aria-labelledby="outcome">
+ <div class="sheet hero">
+  <div class="heroText"><div class="kicker">单轴测试版 · 9 题已完成</div>
+  <h1 id="outcome"></h1><p id="interpretation"></p>
+  <div class="poles"><span>世俗 <b id="sec"></b></span><span><b id="rel"></b> 宗教</span></div>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <div class="chartnums"><span>政教分离</span><span>中点 50</span><span>宗教主导</span></div>
+  </div><div id="panorama" aria-hidden="true"></div>
+ </div>
+ <details class="rules" id="views"><summary>这一立场的支持与批评</summary>
+ <p><strong>支持观点　</strong><span id="pros"></span></p>
+ <p><strong>批评观点　</strong><span id="cons"></span></p></details>
+ <div class="dbbar"><h2>与你最接近的地区与人物</h2><span id="origin"></span></div>
+ <div class="matches" id="matches" aria-live="polite"></div>
+ <p class="sourceNote" id="disclosure"></p>
+ <details class="rules" id="how"><summary>查看每题分值与计算方法</summary>
+ <p>宗教轴从 0 到 100，分数越高，越倾向让公共决策独立于宗教。非宗教端得分为各题分数乘以对应权重后相加，宗教端等于 100 减去这个分数。只在最后保留一位小数。按当前题目及权重，九题可得 0.4 至 89.3 分，不强行拉伸至两端。</p>
+ <div class="tablewrap"><table><thead><tr><th>题目</th><th>权重</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>贡献</th></tr></thead><tbody id="matrix"></tbody></table></div>
+ <p id="sum"></p>
+ <p>深色格为你的选择。场所、税收、传教和宗教权利四题直接涉及宗教待遇，权重较高。外交与军事两题也涉及主权和安全，权重较低。第 1、3 题的 E 项限制所有宗教，因此在本问卷中比 D 项更偏向非宗教端。高分既可能来自支持宗教平等，也可能来自限制所有宗教。</p>
+ <p>这套题采用自定的分值与权重，衡量政教关系的政策偏好，不推断个人信仰。按原项目的七档规则，与 50 的距离小于 7.5 分为均衡，达到 7.5、22.5、37.5 分分别为略偏、明显偏向和强烈偏向。</p>
+ <p>匹配使用 12Axes 的单轴算法，考虑分数差距、方向、偏离中点的程度和最大差异。只计算宗教轴，匹配度保留一位小数。其余 11 轴没有赋值。</p>
+ <div class="buttons"><button id="export">导出单轴 JSON</button></div>
+  <p>12 Axes © 2026 Enzo Xavier Santos · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Swift-lover/12axes-current-affairs/blob/main/LICENSE">项目许可</a> · <a target="_blank" rel="noopener noreferrer" href="https://github.com/Swift-lover/12axes-current-affairs">当前分支</a></p>
+ </details>
+ <div class="bottom"><button class="primary" id="review">回看与修改</button><button id="again">重新作答</button></div>
+</section>
+</main>
+<dialog id="historyBox" aria-labelledby="historyTitle"><div class="modalTop"><h2 id="historyTitle"></h2><button id="exitHistory" aria-label="关闭历史背景" autofocus>×</button></div><div id="historyBody"></div><div class="end"><button id="continueQuiz" class="primary">返回答题</button></div></dialog>
+<dialog id="modal" aria-labelledby="heading"><div class="modalTop"><h2 id="heading">题目总览</h2><button id="close" aria-label="关闭">×</button></div><div id="list"></div><div class="end"><span id="notice"></span><button id="action" class="primary"></button></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const chapters=[
+ ['穆斯林统治下的基督徒','科尔多瓦由穆斯林统治。当地基督徒可以保留信仰、管理社群，但与穆斯林享有不同的法律地位。','#f4e9d4','756—1031 年'],
+ ['分裂的穆斯林诸国','科尔多瓦哈里发国瓦解，各小国相互争斗。北方的基督教王国不断扩张，南方的穆斯林统治者开始向北非求援。','#f2e3d1','1031—1090 年'],
+ ['基督教统治下的穆斯林','格拉纳达王国灭亡，基督教君主曾承诺保护当地穆斯林的信仰。此后，王室逐步推行改宗政策，最终下令驱逐。','#e7eddf','1491—1614 年']
+];
+const stories=[
+ {timeline:[
+  ['711 年','穆斯林军队渡海','阿拉伯人和柏柏尔人组成的军队进入伊比利亚半岛。穆斯林统治下的半岛地区后来被称为安达卢斯。'],
+  ['756 年','科尔多瓦酋长国建立','倭马亚家族的阿卜杜勒·拉赫曼一世在科尔多瓦建立独立政权。城里既有穆斯林，也有基督徒和犹太人。'],
+  ['929 年','从埃米尔到哈里发','阿卜杜勒·拉赫曼三世宣布自己为哈里发。科尔多瓦成为哈里发国的首都，与北非和东方的穆斯林政权争夺影响力。'],
+  ['1031 年','中央政权瓦解','长期内争后，科尔多瓦哈里发国终结，半岛上出现一批独立的穆斯林小国。']
+ ],terms:[
+  ['安达卢斯 · al-Andalus','中世纪穆斯林统治下的伊比利亚半岛地区，范围随年代改变，并不限于今天西班牙南部的安达卢西亚。'],
+  ['莫扎拉布人 · Mozárabes','后世常用来称呼生活在穆斯林统治下、受到阿拉伯语言与文化影响的伊比利亚基督徒。'],
+  ['吉兹亚税 · Jizya','历史上一些穆斯林政权向特定非穆斯林臣民征收的人头税。征收对象、豁免和税额随时期与地区而变化。']
+ ],notes:[
+  '在科尔多瓦，一名基督徒可以讲阿拉伯语，同时继续参加基督教礼拜。社群能否沿用旧教堂，和能否在新聚居地建堂，是两项不同的许可。题中的新城是为比较这两项政策而设的情境。',
+  '9 世纪的科尔多瓦已有基督徒缴纳吉兹亚税的记录。假如家庭出身、受洗经历和个人认同不一致，官员该按什么登记？题中的男子是虚构个案。',
+  '允许一个社群维持礼拜、向自己的孩子传授教义，和允许它向社群以外的人传教，涉及不同的权利。题目把宗教教育、公开传教与个人改宗分别列出。'
+ ]},
+ {timeline:[
+  ['1031 年','泰法诸国并立','科尔多瓦的中央政权消失后，塞维利亚、格拉纳达、萨拉戈萨等城市各自成为政治中心。小国之间既有结盟，也有吞并。'],
+  ['1085 年','托莱多易主','莱昂与卡斯蒂利亚国王阿方索六世夺取托莱多。面对军事压力，几位穆斯林君主转向北非求援。'],
+  ['1086 年','萨格拉哈斯之战','优素福·伊本·塔什芬率穆拉比特军队渡过直布罗陀海峡，与半岛上的穆斯林盟军一起击败阿方索六世。'],
+  ['1090 年起','援军成为统治者','穆拉比特王朝开始接管多个泰法政权。格拉纳达在 1090 年易主，塞维利亚次年也被吞并。']
+ ],terms:[
+  ['泰法 · Taifa','由城市及周围领地组成的独立小国。这里指科尔多瓦哈里发国解体后出现的穆斯林政权。'],
+  ['贡金 · Parias','一些泰法君主向基督教君主支付的款项，用以换取停战、保护或军事支持。'],
+  ['穆拉比特王朝 · Almorávides','兴起于北非的柏柏尔人王朝。它在 11 世纪后期介入半岛战事，随后控制了多个泰法政权。']
+ ],notes:[
+  '泰法时期，政权之间的盟友和对手并不总按信仰划分。题中官员担心本国基督徒支持北方君主，这是一种政治猜测，尚无针对具体个人的证据。',
+  '一个小国有时会花钱请邻国停止进攻，有时则想借助邻国的军队对付另一名对手。题中的君主愿意出兵，但要求长期收取贡金。',
+  '历史上，1086 年的出兵和 1090 年开始的吞并发生在不同阶段。题目把两难放到谈判桌上，假设援军提前提出臣服和宗教改革的条件。'
+ ]},
+ {timeline:[
+  ['1491 年 11 月','签订格拉纳达投降条约','格拉纳达末代君主与卡斯蒂利亚女王伊莎贝拉一世、阿拉贡国王斐迪南二世达成协议。条约允许当地穆斯林继续信教并保有清真寺。'],
+  ['1492 年 1 月','格拉纳达移交','纳斯里王朝交出格拉纳达，伊比利亚半岛最后一个穆斯林王国随之终结。留下的居民开始在基督教王权下生活。'],
+  ['1502 年','卡斯蒂利亚推行改宗','卡斯蒂利亚王权要求穆斯林接受洗礼或离境。各地实施改宗的时间并不相同，阿拉贡王权领地的类似措施在 1520 年代推行。'],
+  ['1568—1571 年','阿尔普哈拉斯起义','腓力二世时期，格拉纳达居民的语言、衣着等习俗受到进一步限制。起义爆发后，王室镇压反抗，并将许多家庭迁往内地。'],
+  ['1609—1614 年','分批驱逐','腓力三世下令驱逐由穆斯林改信基督教的人及其后裔。政策在不同地区分批执行，受影响者中也有出生时就接受洗礼的人。']
+ ],terms:[
+  ['格拉纳达王国 · Reino nazarí de Granada','纳斯里王朝统治的王国，位于今天西班牙南部。格拉纳达城是它的首都。'],
+  ['穆德哈尔人 · Mudéjares','在基督教君主统治下继续信奉伊斯兰教的穆斯林。各地社群保有的权利并不相同。'],
+  ['改宗者及其后裔 · Moriscos','当时西班牙对由穆斯林改信基督教的群体及其后代的称呼。这个称呼无法说明每个人私下的信仰。']
+ ],notes:[
+  '格拉纳达的末代君主在交城前就谈妥了居民的宗教权利。题目把你放在条约签订之后，让你决定王室如何回应要求改变条款的神职人员。',
+  '一些家庭在接受洗礼后仍以阿拉伯语交谈，也保留了原有的服饰和婚礼习俗。王室官员对这些行为的宗教含义有争议。',
+  '到了驱逐令颁布时，有些家庭已经有几代人受过洗。为方便阅读，题干沿用“穆斯林及其后裔”的简称，范围也包括当时法律上已是基督徒的人。'
+ ]}
+];
+const reading=[[["大都会艺术博物馆 · 安达卢斯的倭马亚王朝","https://www.metmuseum.org/de/essays/the-art-of-the-umayyad-period-in-spain-711-1031"],["牛津大学出版社 · 莫扎拉布文化","https://academic.oup.com/reference/62384/reference-article-abstract/555061397"],["马德里自治大学 · 9 世纪科尔多瓦的基督徒","https://repositorio.uam.es/bitstream/handle/10486/9279/48564_7.pdf?sequence=1#page=4"],["《伊朗百科全书》· 吉兹亚税","https://www.iranicaonline.org/articles/jezya/?generate_pdf=1#page=1"]],[["西班牙教育技术研究所 · 泰法诸国与贡金","https://descargas.intef.es/recursos_educativos/It_didac/Geo_Hist_ESO/2/05/04_Reinos_taifas_almoravides/dividir_resta_los_reinos_de_taifas.html"],["西班牙教育技术研究所 · 穆拉比特王朝","https://descargas.intef.es/recursos_educativos/It_didac/Geo_Hist_ESO/2/05/La_expansin_de_los_reinos_cristianos/los_que_vienen_de_fuera_los_almorvides.html"],["格拉纳达大学 · 格拉纳达的历史背景","https://digibug.ugr.es/bitstream/handle/10481/44019/26127970.pdf?sequence=6#page=45"]],[["西班牙广播电视台 · 格拉纳达投降条约","https://lab.rtve.es/serie-isabel/conquista-de-granada/batalla/toma-granada"],["塞万提斯虚拟图书馆 · 改宗政策","https://www.cervantesvirtual.com/portales/editores_editoriales_iberoamericanos_en/obra-visor/los-moriscos-antes-y-despues-de-la-expulsion--0/html/ff53f196-82b1-11df-acc7-002185ce6064_22.html"],["剑桥大学出版社 · 信仰与文化习俗","https://www.cambridge.org/core/books/abs/tale-of-two-granadas/moriscos-arabic-old-christians-and-spanish-jurisprudence-14921614/DEC6CD8D242597564C518AF04881A17B"],["西班牙国家档案门户 · 驱逐的年代","https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/101477"],["西班牙文化部 · 王室的驱逐令","https://www.cultura.gob.es/en/cultura/archivos/difusion/historial-destacados/destacados-anteriores-2006-2016/2011-05-01-expo-ags-moriscos.html"]]];
+function openHistory(){
+ cancelAdvance();
+ const c=Math.floor(index/3),story=stories[c];
+ $('historyTitle').textContent=chapters[c][0];
+ $('historyBody').innerHTML=`<div class="note"><strong>本题背景 · ${questions[index][0]}</strong><p>${story.notes[index%3]}</p></div>
+ <h3>历史时间线</h3><ol class="timeline">${story.timeline.map(([date,event,info])=>`<li><div><time>${date}</time><b>${event}</b></div><p>${info}</p></li>`).join('')}</ol>
+ <h3>名词解释</h3><dl>${story.terms.map(([term,info])=>`<dt>${term}</dt><dd>${info}</dd>`).join('')}</dl>
+ <details class="rules"><summary>参考资料（${reading[c].length}）</summary>${reading[c].map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</details>`;
+ $('historyBox').showModal();$('historyBox').scrollTop=0;
+}
+$('info').onclick=openHistory;
+$('exitHistory').onclick=$('continueQuiz').onclick=()=>$('historyBox').close();
+$('historyBox').onclick=e=>{if(e.target===$('historyBox')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('historyBox').close()}};
+const questions=[
+['新城里的教堂','一批基督徒将迁入新城，希望在那里建一座教堂。当地允许修建清真寺。你认为政府应当怎么做？',[
+'禁止建教堂，也不许去旧城的教堂。','不许新建教堂，但可以去旧城的教堂。','允许建教堂，但须获得政府特别批准。','允许建教堂，适用与清真寺相同的规定。','禁止新建任何宗教场所，包括清真寺。']],
+['谁该缴纳额外税？','一名成年男子出生于基督教家庭，没受过洗礼，也没皈依伊斯兰教。政府该向他征收非穆斯林额外税吗？',[
+'应该，因为他出生于基督教家庭。','应该，因为他不是穆斯林。','根据他本人申报的宗教身份决定。','不应根据宗教身份征收差别税。']],
+['传教的范围','基督教神职人员希望开展传教活动。你认为政府应当允许他们向谁传教？',[
+'禁止基督教传教，其他宗教不受此限。','只允许在基督教社群内部开展宗教教育。','可以向非穆斯林传教，但不得向穆斯林传教。','可以向所有人和平传教，个人也可自由改宗。','禁止所有宗教公开传教，包括伊斯兰教。']],
+['基督徒能否担任公职？','有人担心本国基督徒会支持北方的基督教君主。政府该如何规定基督徒担任官员或军职的资格？',[
+'禁止担任任何政府及军事职务。','只允许担任不涉及国家安全的普通行政职务。','可担任所有职务，但须额外接受忠诚审查。','与穆斯林适用相同的任职和审查标准。']],
+['与基督教王国结盟','邻近的穆斯林王国企图吞并本国。北方的基督教君主愿意出兵援助，但要求本国定期缴纳贡金。你会怎么选？',[
+'拒绝与基督教王国结盟，哪怕因此失去独立。','优先与穆斯林政权和解，别无选择时再接受援助。','为保住独立，接受援助并定期缴纳贡金。','先比较各方条件再决定，不因宗教优先考虑任何一方。']],
+['北非王朝的援助','北方的基督教王国不断扩张。假设北非的穆拉比特王朝愿意出兵，但要求本国臣服并加强伊斯兰教的影响。你会怎么做？',[
+'接受其政治和宗教领导，推动穆斯林世界统一。','接受军事援助和宗教改革，但争取保留政治自主权。','只争取军事援助，拒绝对方干涉政治和宗教事务。','拒绝其介入，必要时与基督教王国合作以保持独立。']],
+['征服后的承诺','投降条约允许当地穆斯林保留信仰。部分基督教神职人员却要求禁止公开的伊斯兰教活动。王室应当怎么做？',[
+'废除相关条款，要求穆斯林接受洗礼或离境。','允许私人信仰，但逐步限制公开的宗教活动。','遵守条约，保留穆斯林的宗教权利和社群自治。','进一步取消宗教身份带来的法律差别，保障平等权利。']],
+['改宗后的文化习俗','16世纪，许多穆斯林受洗后仍说阿拉伯语，保留传统服饰、饮食和婚礼习俗。有人怀疑他们并未真正改宗。王室应当怎么做？',[
+'禁止这些语言和习俗，要求全面接受基督教社会的文化规范。','允许部分日常习俗，但禁止源于伊斯兰教的习俗。','允许保留语言和习俗，有证据表明违反宗教法律时才调查。','信仰和习俗属于个人自由，王室不应加以限制。']],
+['国家安全与集体驱逐','17世纪初，西班牙与北非及奥斯曼帝国长期冲突。有人怀疑穆斯林及其后裔会协助敌国，主张连已改信基督教的人也一并驱逐。王室应当怎么做？',[
+'驱逐所有穆斯林及其后裔，不论个人信仰和忠诚。','驱逐无法证明宗教和政治忠诚的人。','允许留下，但对穆斯林及其后裔加强审查和监控。','适用统一法律，只处理有确凿证据参与敌对活动的人。']]
+];
+
+function landscape(c){
+let seed=47+c,rand=()=>((seed=seed*16807%2147483647)/2147483647),repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+let [sun,hill,mid,teal,ink]=[['#db7948','#d9be91','#8f9e84','#427b74','#183f3b'],['#c45736','#dfaa7e','#ae8568','#756752','#3c4240'],['#d09246','#b5c3a6','#76968a','#456e6b','#1b403e']][c];
+const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="${ink}" d="M-1 0v-12Q-18-17 -10-58Q-9-83 0-119Q8-97 8-77Q21-14 2-12V0Z"/><path fill="${teal}" d="M-5-21Q-13-41 0-110L-3-60L2-68Z"/></g>`;
+const houses=(y,n,w)=>repeat(n,i=>{let x=i*w-13,h=rand()*39;return `<g transform="translate(${x} ${y-h})"><path fill="${['#fbebc6','#e1b682','#f5d6a5'][i%3]}" d="M0 0h${w+5}v70H0Z"/><path fill="#b46a49" d="M-3 0L6 -7H${w-3}L${w+7} 0Z"/><path d="M0 0h7v70H0z" fill="#844d38" opacity=".4"/><path fill="${ink}" d="M12 14v-5q2-5 4 0v5Z M20 14v-5q2-5 4 0v5Z"/></g>`});
+let tower=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="#f3d09a" d="M0 0H43V149H0Z"/><path fill="#af6040" d="M0 0H12V149H0Z"/><path stroke="#884a36" stroke-width="3" d="M-2 0H45M0 37H43M0 42H43M-2 5H45"/><path fill="#f3cf96" d="M11-2V-23H32V-2Z"/><path fill="#a15133" d="M7-23Q20-52 36-23ZM11-23H16V-2H11Z"/><path d="M21-36V-52${c===2?'M16-46H26':''}" stroke="#774533" stroke-width="1.7"/><path fill="${ink}" d="M20-8v-8q2-6 5 0v8ZM17 28V18q4-11 8 0v10ZM30 28V18q4-11 8 0v10ZM24 67v-9q4-9 7 0v9Z"/><path stroke="#c6754c" stroke-width="2" fill="none" d="M15 72H40V48H15Z"/></g>`;
+return `<svg viewBox="0 0 450 406" preserveAspectRatio="xMidYMid slice">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/></linearGradient><mask id="fade"><rect width="450" height="406" fill="url(#wash)"/></mask></defs>
+<circle fill="${sun}" cx="${[293,146,304][c]}" cy="116" r="67"/>
+<g fill="none" stroke="#fff9e6" stroke-width="2" opacity=".85"><path d="M0 98H101M45 93H88M280 117H434M333 112H406M261 121H338M0 157H150M18 152H85"/></g>
+<path fill="${hill}" d="M0 106L42 117 74 138 119 144 140 158 182 151 200 157 226 142 246 145 277 129 310 141 345 133 387 107 409 110 450 88V300H0Z"/>
+<path fill="${mid}" d="M0 163L46 149 81 153 126 186 172 167 225 191 265 177 315 171 357 154 412 148 450 121V310H0Z"/>
+<g stroke="${ink}" stroke-width="1.6" fill="none">${[[172,72,1],[202,60,.72],[157,47,.62],[362,78,.75],[379,66,.5]].map(([x,y,s])=>`<path transform="translate(${x} ${y})scale(${s})" d="M-10-4Q-4-4 0 1Q3-5 10-6"/>`).join('')}</g>
+${houses(222,20,25)}${tree(244,239,.59)}${tree(350,233,.76)}${tree(44,241,.87)}
+${tower(c===1?300:101,c===2?130:111,1)}${tower(c===1?116:330,176,.51)}
+<g transform="translate(${c===1?140:120} 221)"><path fill="#cb8053" d="M0 0L60-30 131-25 168 0Z"/><path fill="#f4d197" d="M0 0H168V60H0Z"/><path fill="#854d37" d="M-3 0H171V4H-3Z"/>${repeat(10,i=>`<path fill="${ink}" d="M${8+i*16} 37V18q5-13 10 0V37Z"/>`)}</g>
+${houses(271,15,34)}${tree(67,293,1)}${tree(86,292,.67)}${tree(387,290,1.12)}
+<path d="M0 280Q24 265 70 282T180 282T280 282T360 275T450 268V355H0Z" fill="${ink}"/>
+<path fill="${teal}" d="M0 312H450V406H0Z"/>
+${repeat(80,i=>`<path d="M${rand()*455} ${313+rand()*93}h${3+rand()*52}" stroke="${i%3?ink:'#f7d598'}" opacity=".5" stroke-width="${rand()*2.5}"/>`)}
+<g transform="rotate(-3 225 315)">${repeat(7,i=>`<g transform="translate(${i*78-42} 286)"><path fill="#e1ac79" d="M0 0H79V54H68V46A29 29 0 0 0 10 46V54H0Z"/><path fill="none" stroke="#784b37" stroke-width="8" d="M9 55V46A30 30 0 0 1 69 46V55"/><path fill="none" stroke="#f1c994" stroke-width="6" stroke-dasharray="6 6" d="M5 46A34 34 0 0 1 73 46"/><path fill="${ink}" d="M0 54H14L0 67Z"/></g>`)}<path fill="#a35b3f" d="M-20 281H470V287H-20Z"/></g>
+<path fill="${ink}" d="M0 324L18 340 30 353 107 372 136 391 190 406H0ZM450 316L421 345 357 372 339 396 242 406H450Z"/>
+${tree(15,370,1.86)}${tree(43,367,1.24)}${tree(436,375,1.98)}${tree(406,379,1.03)}
+${repeat(35,i=>`<circle cx="${i%2?rand()*109:450-rand()*103}" cy="${rand()*40+373}" r="${rand()*14+6}" fill="${i%4<2?ink:teal}"/>`)}
+<rect width="450" height="406" filter="url(#grain)" mask="url(#fade)" opacity=".235" style="mix-blend-mode:multiply"/></svg>`;
+}
+let index=0,answers=Array(9).fill(null),chapter=-1,mode='';
+const count=()=>answers.filter(a=>a!==null).length;
+const letter=i=>'ABCDE'[i];
+function update(){
+ $('hint').textContent=count()===9?'点选后返回结果':count()===8?'点选后查看结果':'点选答案，自动进入下一题';
+ $('prev').disabled=!index;
+ $('steps').innerHTML=questions.map(([name],i)=>`<button title="${i+1}. ${name}" aria-label="第${i+1}题 ${name}，${answers[i]===null?'未答':'已答'}" ${i===index?'aria-current="step"':''} class="${i===index?'current':answers[i]===null?'':'done'}" data-to="${i}"></button>`).join('');
+}
+function draw(i){
+ cancelAdvance();
+ $('panel').hidden=false;$('more').hidden=false;$('results').hidden=true;$('panorama').replaceChildren();
+ index=i;let c=Math.floor(i/3);
+ if(chapter!==c){
+ chapter=c;let [title,context,sky]=chapters[c];
+ $('chapter').textContent='第'+'一二三'[c]+'章';
+ $('date').textContent=chapters[c][3];$('era').textContent=title;$('context').textContent=context;
+ document.documentElement.style.setProperty('--sky',sky);$('scene').innerHTML=landscape(c);
+ }
+ let [title,prompt,options]=questions[i];
+ $('counter').innerHTML='第 <em>'+(i+1)+'</em> / 9 题';
+ $('question').textContent=title;$('prompt').textContent=prompt;
+ $('options').innerHTML=options.map((text,k)=>`<button type="button" class="option" data-k="${k}" aria-pressed="${answers[i]===k}"><b>${letter(k)}</b><span>${text}</span></button>`).join('');
+ update();window.scrollTo(0,0);
+ if(!initial) $('question').focus({preventScroll:true});
+ initial=false;
+}
+const mobileLayout=window.matchMedia('(max-width:860px), (max-width:1100px) and (pointer:coarse)');
+function positionPrev(){
+ const prev=$('prev');
+ if(mobileLayout.matches) $('steps').after(prev);
+ else $('hint').before(prev);
+}
+positionPrev();
+if(mobileLayout.addEventListener)mobileLayout.addEventListener('change',positionPrev);
+else mobileLayout.addListener(positionPrev);
+let jump=null,initial=true;
+function cancelAdvance(){
+ if(jump!==null){clearTimeout(jump);jump=null}
+ $('options').classList.remove('advancing');
+}
+function pick(k){
+ if(jump!==null)return;
+ answers[index]=k;
+ Array.from($('options').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===k)));
+ $('options').classList.add('advancing');
+ update();
+ jump=setTimeout(()=>{
+  cancelAdvance();
+  if(count()===9){result();return}
+  let to=(index+1)%9;
+  while(answers[to]!==null)to=(to+1)%9;
+  draw(to);
+ },230);
+}
+$('options').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)pick(Number(b.dataset.k))};
+$('options').onkeydown=e=>{if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()};
+$('prev').onclick=()=>draw(index-1);
+$('steps').onclick=e=>{let b=e.target.closest('button');if(b)draw(+b.dataset.to)};
+function overview(){
+ cancelAdvance();
+ mode='review';let done=count()===9;
+ $('heading').textContent=done?'答题回顾':'题目总览';
+ $('list').innerHTML=questions.map(([title,prompt,options],i)=>{
+ let a=answers[i],has=a!==null;
+ return (i%3?'':`<h3>第${'一二三'[i/3]}章 · ${chapters[i/3][0]}</h3>`)+`<button class="row" data-to="${i}"><span class="num">0${i+1}</span><span>${title}<small>${has?options[a]:'未作答'}</small></span><span class="letter ${has?'chosen':''}">${has?letter(a):'–'}</span></button>`}).join('');
+ $('notice').textContent='已答 '+count()+' / 9 题';
+ $('action').textContent=done?'查看结果':'继续答题';
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
+}
+$('list').onclick=e=>{let b=e.target.closest('[data-to]');if(b){$('modal').close();draw(+b.dataset.to)}else if(e.target.closest('#cancel'))$('modal').close()};
+$('overview').onclick=overview;$('close').onclick=()=>$('modal').close();
+$('action').onclick=()=>{
+ if(mode==='reset'){answers.fill(null);$('modal').close();draw(0);return}
+ if(count()<9){$('modal').close();draw(answers.indexOf(null));return}
+ $('modal').close();result();
+};
+// Values are independent estimates of policy preferences, in the nonreligious direction.
+const weights=[16,16,16,10,5,5,16,8,8];
+const points=[
+ [0,20,40,85,100],[10,0,45,85],[0,20,35,85,100],
+ [0,25,40,85],[0,25,60,85],[0,30,65,75],
+ [0,20,60,85],[0,20,40,85],[10,5,35,85]
+];
+function grade(a){
+ if(a.length!==points.length || points.some((r,i)=>!Number.isInteger(a[i])||r[a[i]]===undefined))throw Error('还没有完成全部题目。');
+ const terms=points.map((r,i)=>weights[i]*r[a[i]]);
+ return {terms,score:Math.round(terms.reduce((s,n)=>s+n,0)/10)/10};
+}
+// Single-axis specialization of ProfileMatchScorer.compatibility(..., List.of("religiao")).
+function compatibility(a,b){
+ const x=a-50,y=b-50,d=Math.abs(a-b);
+ const penalty=x*y<0 ? 0.45*Math.tanh(Math.abs(x)/25)*Math.tanh(Math.abs(y)/25) : 0;
+ const axis=100*(Math.max(0,1-(d/50)**2)*(1-penalty));
+ const direction=50+50*(x*y+64)/Math.sqrt((x*x+64)*(y*y+64));
+ const intensity=100-2*Math.abs(Math.abs(x)-Math.abs(y));
+ const outlier=100*Math.max(0,1-(d/100)**2.5);
+ return Math.round(10*Math.max(0,Math.min(100,.42*axis+.33*direction+.18*intensity+.07*outlier)))/10;
+}
+function ranking(records,score){
+ return records.map(item=>({...item,match:compatibility(score,item.score),
+   gap:Math.abs(Math.round(item.score*10)-Math.round(score*10))/10}))
+  .sort((a,b)=>b.match-a.match||a.gap-b.gap);
+}
+// Mirrors AxisLevel.of and its translation keys.
+function levelFor(s){
+ const d=Math.abs(s-50);
+ if(d<7.5)return {key:'religiao.balanced',title:'政教关系立场均衡'};
+ const n=d<22.5?0:d<37.5?1:2;
+ const prefix=s>50?'religiao.left':'religiao.right';
+ return {prefix,key:prefix+'.'+['inclinado','forte','muito_forte'][n],
+   title:['略偏向','明显偏向','强烈偏向'][n]+(s>50?'世俗治理':'宗教主导')};
+}
+const {db,analysis}=/* DATA */null;
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=x=>String(+x.toFixed(1));
+function matchBlock(t,s){
+ const heading=t?'人物':'国家与地区';
+ const symbol=t?'<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>':'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/>';
+ const start='<div class="match sheet"><div class="matchtop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'+symbol+'</svg>'+heading;
+
+ const all=ranking(db[t],s), top=all.filter(x=>x.match===all[0].match);
+ const first=top[0], row=x=>`<div class="entry"><span>${esc(x.name)}</span><span>${fmt(x.match)}% · ${fmt(x.score)} 分</span></div>`;
+ const extra=top.length>1?`<details class="tied"><summary>另有 ${top.length-1} 项并列</summary>${top.slice(1).map(row).join('')}</details>`:'';
+ return start+`<small>12Axes · ${all.length} 项</small></div>
+ <h3>${esc(first.name)}</h3>
+ <div class="who">匹配度 ${fmt(first.match)}% · 宗教轴 · ${fmt(first.score)} 分</div>
+ ${extra}<div class="flexline"><span>你的分值 ${fmt(s)}</span><span class="gap">相差 ${fmt(first.gap)} 分</span></div>
+ <details><summary>查看全部 ${all.length} 项</summary><div class="scroll">${all.map(row).join('')}</div></details></div>`;
+}
+function refreshMatches(){
+ const s=grade(answers).score;
+ $('origin').textContent='仅按宗教轴匹配';
+ $('matches').innerHTML=matchBlock(0,s)+matchBlock(1,s);
+ $('disclosure').textContent='匹配度只反映这一轴的相似程度。并列时先展示分差最小的一项。评价描述的是政策倾向，无法据此判断个人信仰或完整政治立场。';
+}
+function result(){
+ cancelAdvance();
+ if(count()!==9){overview();return}
+ const {terms,score:s}=grade(answers);
+ const level=levelFor(s);
+ $('panel').hidden=true;$('more').hidden=true;$('results').hidden=false;
+ $('outcome').textContent=level.title;
+ $('interpretation').textContent=analysis[level.key];
+ $('views').hidden=!level.prefix;
+ $('views').open=false;
+ for(const tag of ['pros','cons']) $(tag).textContent=level.prefix?analysis[level.prefix+'.'+tag]:'';
+ $('sec').textContent=fmt(s)+'%';$('rel').textContent=fmt(100-s)+'%';$('track').style.setProperty('--at',s+'%');
+ $('scene').replaceChildren();chapter=-1;$('panorama').innerHTML=landscape(0);
+ $('matrix').innerHTML=points.map((r,i)=>`<tr><td>${i+1}. ${questions[i][0]}</td><td>${weights[i]}%</td>${Array.from({length:5},(_,k)=>`<td class="${answers[i]===k?'pick':''}">${r[k]??'—'}</td>`).join('')}<td>${(terms[i]/100).toFixed(2)}</td></tr>`).join('');
+ $('sum').textContent='加权总分 '+(terms.reduce((a,b)=>a+b)/100).toFixed(2)+'，宗教轴记录为 '+fmt(s)+' 分。';
+ $('how').open=false;refreshMatches();
+ $('results').focus({preventScroll:true});window.scrollTo(0,0);
+}
+$('review').onclick=overview;
+$('again').onclick=()=>{mode='reset';$('heading').textContent='重新作答？';$('list').innerHTML='<p style="margin:22px 0">这会清空本次的 9 个答案，重新从第一题开始。</p><button id="cancel" class="secondary">取消</button>';$('notice').textContent='';$('action').textContent='确认清空';$('modal').showModal()};
+$('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify({vector:{religiao:grade(answers).score}},null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='12Axes-religiao.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+draw(0);
+</script>
+</html>
