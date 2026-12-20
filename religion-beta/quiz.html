@@ -396,8 +396,11 @@ details>summary{min-height:44px}
  #historyBox,#modal{max-height:98vh;max-height:98dvh}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* LOBBY_CSS */
 </style>
-<div id="quizShell"><header><div class="bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#18594f" stroke-width="2.1"><path d="M7 7H33V33H7Z M20 1.6 38.4 20 20 38.4 1.6 20Z"/><circle cx="20" cy="20" r="8.5"/></g><path fill="#ba623a" d="M20 12.5 22.2 17.8 27.5 20 22.2 22.2 20 27.5 17.8 22.2 12.5 20 17.8 17.8Z"/></svg>12Axes<b>宗教与政治</b></div>
+<div id="lobby" hidden></div>
+<div id="dock" hidden><button id="leave">← 返回维度</button><span id="sync" role="status"></span></div>
+<div id="quizShell" hidden><header><div class="bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#18594f" stroke-width="2.1"><path d="M7 7H33V33H7Z M20 1.6 38.4 20 20 38.4 1.6 20Z"/><circle cx="20" cy="20" r="8.5"/></g><path fill="#ba623a" d="M20 12.5 22.2 17.8 27.5 20 22.2 22.2 20 27.5 17.8 22.2 12.5 20 17.8 17.8Z"/></svg>12Axes<b>宗教与政治</b></div>
 <button id="overview"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="11" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="11" width="5.5" height="5.5" rx="1"/><rect x="11" y="11" width="5.5" height="5.5" rx="1"/></svg>题目总览</button></div></header>
 <main><div id="panel">
 <aside aria-labelledby="era"><div class="story"><div class="period"><span id="chapter"></span><span id="date"></span>
@@ -409,10 +412,10 @@ details>summary{min-height:44px}
 <div class="controls"><button id="prev" class="secondary">上一题</button><span id="hint">点选答案，自动进入下一题</span></div></div>
 <div id="options" role="group" aria-labelledby="question" aria-describedby="prompt"></div>
 </article></div>
-<div id="more">宗教单轴测试版 · 答案仅在本机计算。</div>
+<div id="more">宗教与政治 · 内测版</div>
 <section id="results" tabindex="-1" hidden aria-labelledby="outcome">
  <div class="sheet hero">
-  <div class="heroText"><div class="kicker">单轴测试版 · 9 题已完成</div>
+  <div class="heroText"><button id="fallbackHome">返回版本选择</button><div class="kicker" id="finishedLabel"></div>
   <h1 id="outcome"></h1><p id="interpretation"></p>
   <div class="poles"><span>世俗 <b id="sec"></b></span><span><b id="rel"></b> 宗教</span></div>
   <div class="track" id="track" aria-hidden="true"></div>
@@ -426,7 +429,7 @@ details>summary{min-height:44px}
  <div class="matches" id="matches" aria-live="polite"></div>
  <p class="sourceNote" id="disclosure"></p>
  <details class="rules" id="how"><summary>查看每题分值与计算方法</summary>
- <p>宗教轴从 0 到 100，分数越高，越倾向让公共决策独立于宗教。非宗教端得分为各题分数乘以对应权重后相加，宗教端等于 100 减去这个分数。只在最后保留一位小数。按当前题目及权重，九题可得 0.4 至 89.3 分，不强行拉伸至两端。</p>
+ <p>宗教轴从 0 到 100，分数越高，越倾向让公共决策独立于宗教。非宗教端得分为各题分数乘以对应权重后相加，宗教端等于 100 减去这个分数。只在最后保留一位小数。各版本只计算本版题目，按原权重比例折算至合计 100%。表格中的题号沿用题库编号。</p>
  <div class="tablewrap"><table><thead><tr><th>题目</th><th>权重</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>贡献</th></tr></thead><tbody id="matrix"></tbody></table></div>
  <p id="sum"></p>
  <p>深色格为你的选择。场所、税收、传教和宗教权利四题直接涉及宗教待遇，权重较高。外交与军事两题也涉及主权和安全，权重较低。第 1、3 题的 E 项限制所有宗教，因此在本问卷中比 D 项更偏向非宗教端。高分既可能来自支持宗教平等，也可能来自限制所有宗教。</p>
@@ -555,14 +558,16 @@ ${repeat(35,i=>`<circle cx="${i%2?rand()*109:450-rand()*103}" cy="${rand()*40+37
 <rect width="450" height="406" filter="url(#grain)" mask="url(#fade)" opacity=".235" style="mix-blend-mode:multiply"/></svg>`;
 }
 let index=0,answers=Array(9).fill(null),chapter=-1,mode='';
-const count=()=>answers.filter(a=>a!==null).length;
+/* LOBBY_JS */
 const letter=i=>'ABCDE'[i];
 function update(){
- $('hint').textContent=count()===9?'点选后返回结果':count()===8?'点选后查看结果':'点选答案，自动进入下一题';
- $('prev').disabled=!index;
- $('steps').innerHTML=questions.map(([name],i)=>`<button title="${i+1}. ${name}" aria-label="第${i+1}题 ${name}，${answers[i]===null?'未答':'已答'}" ${i===index?'aria-current="step"':''} class="${i===index?'current':answers[i]===null?'':'done'}" data-to="${i}"></button>`).join('');
+ $('hint').textContent=count()>=ids().length-1&&count()+(answers[index]===null)>=ids().length?(route==='axis'?'点选后返回维度':'点选后查看结果'):'点选答案，自动进入下一题';
+ $('prev').disabled=ids()[0]===index;
+ $('steps').innerHTML=ids().map((i,pos)=>{const [name]=questions[i];return `<button title="${pos+1}. ${name}" aria-label="第${pos+1}题 ${name}，${answers[i]===null?'未答':'已答'}" ${i===index?'aria-current="step"':''} class="${i===index?'current':answers[i]===null?'':'done'}" data-to="${i}"></button>`}).join('');
 }
 function draw(i){
+ $('lobby').hidden=true;$('dock').hidden=false;
+ if(!user)$('sync').textContent='访客模式 · 不保存';
  $('report').hidden=true; $('quizShell').hidden=false;
  cancelAdvance();
  $('panel').hidden=false;$('more').hidden=false;$('results').hidden=true;$('panorama').replaceChildren();
@@ -574,7 +579,7 @@ function draw(i){
  document.documentElement.style.setProperty('--sky',sky);$('scene').innerHTML=landscape(c);
  }
  let [title,prompt,options]=questions[i];
- $('counter').innerHTML='第 <em>'+(i+1)+'</em> / 9 题';
+ $('counter').innerHTML='第 <em>'+(ids().indexOf(i)+1)+'</em> / '+ids().length+' 题';
  $('question').textContent=title;$('prompt').textContent=prompt;
  $('options').innerHTML=options.map((text,k)=>`<button type="button" class="option" data-k="${k}" aria-pressed="${answers[i]===k}"><b>${letter(k)}</b><span>${text}</span></button>`).join('');
  update();window.scrollTo(0,0);
@@ -597,38 +602,36 @@ function cancelAdvance(){
 }
 function pick(k){
  if(jump!==null)return;
- answers[index]=k;
+ answers[index]=k;changed(finished(tier));
  Array.from($('options').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===k)));
  $('options').classList.add('advancing');
  update();
  jump=setTimeout(()=>{
   cancelAdvance();
-  if(count()===9){result();return}
-  let to=(index+1)%9;
-  while(answers[to]!==null)to=(to+1)%9;
-  draw(to);
+  if(finished(tier)){if(route==='axis')axesPage();else result();return}
+  draw(nextOpen());
  },230);
 }
 $('options').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)pick(Number(b.dataset.k))};
 $('options').onkeydown=e=>{if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()};
-$('prev').onclick=()=>draw(index-1);
+$('prev').onclick=()=>draw(ids()[ids().indexOf(index)-1]);
 $('steps').onclick=e=>{let b=e.target.closest('button');if(b)draw(+b.dataset.to)};
 function overview(){
  cancelAdvance();
- mode='review';let done=count()===9;
+ mode='review';let done=finished(tier);
  $('heading').textContent=done?'答题回顾':'题目总览';
- $('list').innerHTML=questions.map(([title,prompt,options],i)=>{
+ $('list').innerHTML=ids().map((i,pos)=>{const [title,prompt,options]=questions[i];
  let a=answers[i],has=a!==null;
- return (i%3?'':`<h3>第${'一二三'[i/3]}章 · ${chapters[i/3][0]}</h3>`)+`<button class="row" data-to="${i}"><span class="num">0${i+1}</span><span>${title}<small>${has?options[a]:'未作答'}</small></span><span class="letter ${has?'chosen':''}">${has?letter(a):'–'}</span></button>`}).join('');
- $('notice').textContent='已答 '+count()+' / 9 题';
+ return (pos&&Math.floor(ids()[pos-1]/3)===Math.floor(i/3)?'':`<h3>第${'一二三'[i/3]}章 · ${chapters[i/3][0]}</h3>`)+`<button class="row" data-to="${i}"><span class="num">0${pos+1}</span><span>${title}<small>${has?options[a]:'未作答'}</small></span><span class="letter ${has?'chosen':''}">${has?letter(a):'–'}</span></button>`}).join('');
+ $('notice').textContent='已答 '+count()+' / '+ids().length+' 题';
  $('action').textContent=done?'查看结果':'继续答题';
  if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
 }
 $('list').onclick=e=>{let b=e.target.closest('[data-to]');if(b){$('modal').close();draw(+b.dataset.to)}else if(e.target.closest('#cancel'))$('modal').close()};
 $('overview').onclick=overview;$('close').onclick=()=>$('modal').close();
 $('action').onclick=()=>{
- if(mode==='reset'){answers.fill(null);$('modal').close();draw(0);return}
- if(count()<9){$('modal').close();draw(answers.indexOf(null));return}
+ if(mode==='reset'){ids().forEach(i=>answers[i]=null);index=0;changed(true);$('modal').close();draw(0);return}
+ if(!finished(tier)){$('modal').close();draw(firstOpen());return}
  $('modal').close();result();
 };
 // Values are independent estimates of policy preferences, in the nonreligious direction.
@@ -638,10 +641,21 @@ const points=[
  [0,25,40,85],[0,25,60,85],[0,30,65,75],
  [0,20,60,85],[0,20,40,85],[10,5,35,85]
 ];
-function grade(a){
- if(a.length!==points.length || points.some((r,i)=>!Number.isInteger(a[i])||r[a[i]]===undefined))throw Error('还没有完成全部题目。');
- const terms=points.map((r,i)=>weights[i]*r[a[i]]);
- return {terms,score:Math.round(terms.reduce((s,n)=>s+n,0)/10)/10};
+function normalized(i,list=ids()){
+ return weights[i]*100/list.reduce((sum,k)=>sum+weights[k],0);
+}
+// Provisional secondary signals, expressed as small nudges toward the left pole.
+// Only apply them after that axis has its own completed direct assessment.
+function secondary(a,list=ids()){
+ const signals={poder:{0:[1,.5,.25,-.5,1],2:[1,.5,.25,-1,1],3:[.5,.25,.25,-.25],7:[1,.5,.25,-1],8:[1,.75,.5,-1]},
+ imigracao:{7:[1,.5,-.25,-1]}};
+ return Object.fromEntries(Object.entries(signals).map(([key,rows])=>[key,
+  list.reduce((v,i)=>v+(rows[i]?.[a[i]]??0),0)/list.length]));
+}
+function grade(a,list=ids()){
+ if(a.length!==points.length || list.some(i=>!Number.isInteger(a[i])||points[i][a[i]]===undefined))throw Error('还没有完成全部题目。');
+ const terms=points.map((r,i)=>list.includes(i)?normalized(i,list)*r[a[i]]:0);
+ return {terms,secondary:secondary(a,list),score:Math.round((terms.reduce((s,n)=>s+n,0)+1e-8)/10)/10};
 }
 // Single-axis specialization of ProfileMatchScorer.compatibility(..., List.of("religiao")).
 function compatibility(a,b){
@@ -667,7 +681,7 @@ function levelFor(s){
  return {prefix,key:prefix+'.'+['inclinado','forte','muito_forte'][n],
    title:['略偏向','明显偏向','强烈偏向'][n]+(s>50?'世俗治理':'宗教主导')};
 }
-const {db,analysis,axis}=/* DATA */null;
+const {db,analysis,axis,axes}=/* DATA */null;
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fmt=x=>String(+x.toFixed(1));
 function matchBlock(t,s){
@@ -692,7 +706,9 @@ function refreshMatches(){
 }
 function result(){
  cancelAdvance();
- if(count()!==9){overview();return}
+ if(!finished(tier)){overview();return}
+ $('lobby').hidden=$('dock').hidden=true;$('quizShell').hidden=false;
+ $('finishedLabel').textContent=tiers[tier].name+' · '+ids().length+' 题已完成';
  const {terms,score:s}=grade(answers);
  const level=levelFor(s);
  $('panel').hidden=true;$('more').hidden=true;$('results').hidden=false;
@@ -703,7 +719,7 @@ function result(){
  for(const tag of ['pros','cons']) $(tag).textContent=level.prefix?analysis[level.prefix+'.'+tag]:'';
  $('sec').textContent=fmt(s)+'%';$('rel').textContent=fmt(100-s)+'%';$('track').style.setProperty('--at',s+'%');
  $('scene').replaceChildren();chapter=-1;$('panorama').innerHTML=landscape(0);
- $('matrix').innerHTML=points.map((r,i)=>`<tr><td>${i+1}. ${questions[i][0]}</td><td>${weights[i]}%</td>${Array.from({length:5},(_,k)=>`<td class="${answers[i]===k?'pick':''}">${r[k]??'—'}</td>`).join('')}<td>${(terms[i]/100).toFixed(2)}</td></tr>`).join('');
+ $('matrix').innerHTML=ids().map(i=>{const r=points[i];return `<tr><td>${i+1}. ${questions[i][0]}</td><td>${+normalized(i).toFixed(2)}%</td>${Array.from({length:5},(_,k)=>`<td class="${answers[i]===k?'pick':''}">${r[k]??'—'}</td>`).join('')}<td>${(terms[i]/100).toFixed(2)}</td></tr>`}).join('');
  $('sum').textContent='加权总分 '+(terms.reduce((a,b)=>a+b)/100).toFixed(2)+'，宗教轴记录为 '+fmt(s)+' 分。';
  $('how').open=false;
  if(window.showReport){renderReport();return}
@@ -711,7 +727,7 @@ function result(){
  $('results').focus({preventScroll:true});window.scrollTo(0,0);
 }
 $('review').onclick=overview;
-$('again').onclick=()=>{mode='reset';$('heading').textContent='重新作答？';$('list').innerHTML='<p style="margin:22px 0">这会清空本次的 9 个答案，重新从第一题开始。</p><button id="cancel" class="secondary">取消</button>';$('notice').textContent='';$('action').textContent='确认清空';$('modal').showModal()};
+$('again').onclick=()=>{mode='reset';$('heading').textContent='重新作答？';$('list').innerHTML='<p style="margin:22px 0">将清空本版本的 '+ids().length+' 个答案。其他版本的相同题目也会清空，未包含的题目保留。</p><button id="cancel" class="secondary">取消</button>';$('notice').textContent='';$('action').textContent='确认清空';$('modal').showModal()};
 $('export').onclick=()=>{
  const blob=new Blob([JSON.stringify({vector:{religiao:grade(answers).score}},null,2)],{type:'application/json'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='12Axes-religiao.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -719,14 +735,14 @@ $('export').onclick=()=>{
 function renderReport(){
  const score=grade(answers).score;
  window.showReport({
-   score,axis,level:levelFor(score),analysis,
+   size:ids().length,home,score,axis,level:levelFor(score),analysis,
    groups:db.map(rows=>ranking(rows,score).map(item=>({...item,compatibility:item.match}))),
    review:overview,reset:$('again').onclick,how:$('how'),download:$('export').onclick
  });
 }
 window.reportReady=()=>{if(!$('results').hidden) renderReport()};
 window.__WIKI_LANG='zh';
-draw(0);
+boot();
 </script>
 <!-- REPORT -->
 </html>

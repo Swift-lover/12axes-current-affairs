@@ -42,7 +42,7 @@ function Ranking({rows,label}){
     </div>}
   </details>;
 }
-function Report({score,axis,level,analysis,groups:[countries,people],review,reset,how,download}){
+function Report({size,home,score,axis,level,analysis,groups:[countries,people],review,reset,how,download}){
   const title=useRef(null), rules=useRef(null);
   useLayoutEffect(()=>{
     // Reuse the question-by-question breakdown, including the selected cells.
@@ -62,8 +62,8 @@ function Report({score,axis,level,analysis,groups:[countries,people],review,rese
     <div className="e-wrap e-res-grid">
       <div className="e-res-main">
         <header className="e-res-head">
-          <Logo/><h1 tabIndex={-1} ref={title}>你的宗教与政治<span>画像</span></h1>
-          <p className="e-lead">仅根据 9 道题的宗教轴得分匹配，不代表完整政治立场或个人信仰。</p>
+          <Logo/><button className="e-btn e-btn-ghost" onClick={home}>返回版本选择</button><h1 tabIndex={-1} ref={title}>你的宗教与政治<span>画像</span></h1>
+          <p className="e-lead">仅根据 {size} 道题的宗教轴得分匹配，不代表完整政治立场或个人信仰。</p>
         </header>
         <article className="e-panel e-top">
           <div className="e-top-head"><div><span className="e-tag e-tag-solid">世俗 {score}%　宗教 {oneDecimal(100-score)}%</span>

@@ -1,0 +1,38 @@
+#lobby{width:min(980px,91%);margin:clamp(20px,6vh,80px) auto;padding-bottom:32px}
+#lobby .mast,.lineup,#dock{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#lobby .mast{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:36px}
+#lobby h1{font:700 clamp(29px,4vw,43px)/1.35 var(--serif);margin:12px 0}
+#lobby p,#lobby small,#dock{color:#556c64;line-height:1.75}
+#lobby small{display:block;font-size:14px}
+#lobby .tag{font:bold 12px/1.5 system-ui;color:#a14924;letter-spacing:2px}
+#lobby .cover{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fffefa}
+#lobby .art{background:linear-gradient(#e7efdf,#ffdfb4);display:flex;align-items:end}
+#lobby .art svg{width:100%;height:auto}
+#lobby form{padding:clamp(20px,4vw,48px)}
+#nickname{width:100%;font-size:17px;padding:13px;border:1px solid #9aafa3;border-radius:10px;margin:6px 0 16px;cursor:text}
+#lobby label{font-size:14px;display:block}
+#lobby .solid,#lobby .plain,#dock button{padding:11px 20px;min-height:44px;background:var(--green);color:white;border-radius:30px;font-weight:600}
+#lobby .plain,#dock button{background:transparent;color:var(--green);border:1px solid #b5c6b9}
+#lobby form button{width:100%;margin-top:14px}
+#lobby .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+#lobby .card{background:#fffefa;display:flex;flex-direction:column;align-items:stretch;text-align:left;border:1px solid var(--line);padding:22px;border-radius:18px;gap:10px;justify-content:start}
+#lobby .card:hover:enabled,#lobby .card.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:#f2f8f1}
+#lobby .card b{font:700 23px/1.4 var(--serif)}
+#lobby .card:disabled{opacity:1;color:#78817a;background:#eeeee7;padding:15px 20px;gap:3px}
+#lobby .card:disabled b{font-size:17px}
+#lobby progress{width:100%;height:10px;accent-color:var(--green)}
+#lobby .warn,#warning{color:#9e4222;font-size:14px}
+#dock{width:min(1120px,93%);margin:12px auto;font-size:13px}
+#lobby button:hover:enabled{filter:brightness(.95)}
+#lobby .mast span{overflow-wrap:anywhere}
+@media(max-width:720px){
+ #lobby .cover,#lobby .grid{grid-template-columns:1fr}
+ #lobby .art{max-height:145px;overflow:hidden}
+ #lobby .art svg{transform:translateY(16%)}
+ #lobby .mast{margin-bottom:18px}
+ #lobby .grid{gap:10px;margin:15px 0}
+ #lobby .card{padding:14px 18px;gap:5px}
+ #lobby .axes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lobby .axes .card:first-child{grid-column:1/-1}
+ #lobby .card:disabled{padding:12px}
+}

@@ -39,8 +39,10 @@ const assets=await buildReport(fileURLToPath(local('dist/')));
 for (const dir of ['personalities/portraits','countries/flags']) {
   await cp(local('../frontend/public/'+dir),local('dist/'+dir),{recursive:true});
 }
-const source=(await read('quiz.html')).replace('<!-- REPORT -->',assets);
-const html=source.replace('/* DATA */null',()=>JSON.stringify({db,analysis,axis}).replaceAll('<','\\u003c'));
+const lobby=await read('lobby.js'),css=await read('lobby.css');
+const axes=await data('i18n/zh/axes.json');
+const source=(await read('quiz.html')).replace('/* LOBBY_JS */',()=>lobby).replace('/* LOBBY_CSS */',()=>css).replace('<!-- REPORT -->',assets);
+const html=source.replace('/* DATA */null',()=>JSON.stringify({db,analysis,axis,axes}).replaceAll('<','\\u003c'));
 if(html===source) throw Error('Missing template slot');
 
 await writeFile(local('dist/index.html'),html);
